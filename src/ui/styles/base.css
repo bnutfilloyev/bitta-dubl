@@ -1,0 +1,166 @@
+:root {
+  --ink: #f4eee3;
+  --dim: #b9b0a1;
+  --background: #030304;
+  /* the colour of the scene on screen, set by the page */
+  --accent: #ffcf8a;
+  --condensed: 'Sofia Sans Extra Condensed Variable', 'Arial Narrow', sans-serif;
+  --running-text: 'Onest Variable', system-ui, sans-serif;
+  --edge: max(
+    clamp(18px, 3.2vw, 52px),
+    env(safe-area-inset-left, 0px),
+    env(safe-area-inset-right, 0px)
+  );
+  /* height of the film strip, and of the phone's own bar below it */
+  --strip: 34px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--background);
+  color: var(--ink);
+  font-family: var(--running-text);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  scrollbar-width: none;
+  overscroll-behavior-y: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+/* the entry screen is up */
+html.hold {
+  overflow: hidden;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+i {
+  font-style: normal;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--accent);
+  color: #000;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+#film {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* a row of buttons, the first one is filled */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  align-items: center;
+  justify-content: center;
+}
+
+.actions button {
+  position: relative;
+  min-height: 44px;
+  padding: 12px 0 11px;
+  border-bottom: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  font: 700 21px/1 var(--condensed);
+  letter-spacing: 0.022em;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.actions button:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.actions button:first-child {
+  padding: 13px 17px 12px;
+  border: 0;
+  background: var(--accent);
+  color: #0b0907;
+  text-shadow: none;
+  transition: background 0.2s;
+}
+
+.actions button:first-child:hover {
+  background: #fff;
+  color: #000;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-aspect-ratio: 1/1), (max-width: 760px) {
+  :root {
+    --strip: 26px;
+  }
+
+  .actions {
+    gap: 8px 18px;
+  }
+}
+
+/* a phone on its side */
+@media (min-aspect-ratio: 1/1) and (max-height: 560px) {
+  .actions {
+    gap: 4px 18px;
+  }
+}
+
+@media (min-aspect-ratio: 1/1) and (max-height: 390px) {
+  .actions button {
+    padding-top: 9px;
+    padding-bottom: 10px;
+    font-size: 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0s !important;
+  }
+}

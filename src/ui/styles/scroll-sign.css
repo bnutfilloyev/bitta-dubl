@@ -1,0 +1,270 @@
+/*
+ * The sign that says "scroll". The wheel turns down and the film runs on, the wheel turns up and
+ * the film runs back. On a touch screen a finger does the same.
+ */
+.scroll-sign {
+  --cycle: 6.4s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 0 0 20px;
+}
+
+.scroll-sign i {
+  display: block;
+  flex: none;
+  position: relative;
+}
+
+.scroll-sign .hand {
+  width: 28px;
+  height: 46px;
+  border: 2px solid var(--ink);
+  border-radius: 15px;
+}
+
+.scroll-sign .hand::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 7px;
+  width: 4px;
+  height: 10px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: var(--accent);
+  animation: wheel var(--cycle) linear infinite;
+}
+
+.scroll-sign .film {
+  width: 188px;
+  height: 46px;
+  overflow: hidden;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+}
+
+/* from top to bottom: both rows of holes, the lines between the frames, the frames */
+.scroll-sign .film::before {
+  --holes: repeating-linear-gradient(90deg, #0b0a09 0 4px, #d9cdb8 4px 9px, #0b0a09 9px 12.5px);
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 -62px;
+  width: 500px;
+  background:
+    var(--holes) 0 4px/100% 5px no-repeat,
+    var(--holes) 0 37px/100% 5px no-repeat,
+    repeating-linear-gradient(90deg, #0b0a09 0 3px, transparent 3px 50px) 0 12px/100% 22px no-repeat,
+    linear-gradient(
+        90deg,
+        #8a6f45 50px,
+        #4d6c90 50px 100px,
+        #8f6424 100px 150px,
+        #93552f 150px 200px,
+        #927a26 200px 250px,
+        #467c6c 250px 300px,
+        #4b6390 300px 350px,
+        #8f342c 350px 400px,
+        #3f7f4e 400px 450px,
+        #2f8f63 450px
+      )
+      0 12px/100% 22px no-repeat,
+    #0b0a09;
+  animation: film-runs var(--cycle) cubic-bezier(0.3, 0, 0.2, 1) infinite;
+}
+
+.scroll-sign .film::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--ink);
+}
+
+/* the same sign over the first shot, without the film */
+#scroll-hint {
+  position: fixed;
+  z-index: 5;
+  left: var(--edge);
+  bottom: calc(var(--strip) + var(--safe-bottom) + 30px);
+  margin: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s;
+}
+
+#scroll-hint.on {
+  opacity: 1;
+}
+
+#scroll-hint .film {
+  display: none;
+}
+
+#scroll-hint span {
+  font: 600 21px/1 var(--condensed);
+  text-shadow: 0 1px 6px #000;
+}
+
+@keyframes wheel {
+  0%,
+  4% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  7% {
+    opacity: 1;
+  }
+  19% {
+    transform: translateY(16px);
+    opacity: 1;
+  }
+  23% {
+    transform: translateY(16px);
+    opacity: 0.35;
+  }
+  27% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  30% {
+    opacity: 1;
+  }
+  42% {
+    transform: translateY(16px);
+    opacity: 1;
+  }
+  46%,
+  57% {
+    transform: translateY(16px);
+    opacity: 0.35;
+  }
+  60% {
+    opacity: 1;
+  }
+  76% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  81%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+}
+
+@keyframes finger {
+  0%,
+  3% {
+    transform: scale(1.35);
+    opacity: 0.3;
+  }
+  7% {
+    transform: none;
+    opacity: 1;
+  }
+  19% {
+    transform: translateY(-16px);
+    opacity: 1;
+  }
+  23% {
+    transform: translateY(-16px) scale(1.35);
+    opacity: 0.3;
+  }
+  27% {
+    transform: scale(1.35);
+    opacity: 0.3;
+  }
+  30% {
+    transform: none;
+    opacity: 1;
+  }
+  42% {
+    transform: translateY(-16px);
+    opacity: 1;
+  }
+  46%,
+  56% {
+    transform: translateY(-16px) scale(1.35);
+    opacity: 0.3;
+  }
+  60% {
+    transform: translateY(-16px);
+    opacity: 1;
+  }
+  76% {
+    transform: none;
+    opacity: 1;
+  }
+  81%,
+  100% {
+    transform: scale(1.35);
+    opacity: 0.3;
+  }
+}
+
+@keyframes film-runs {
+  0%,
+  5% {
+    transform: none;
+  }
+  22%,
+  28% {
+    transform: translateX(-50px);
+  }
+  45%,
+  58% {
+    transform: translateX(-100px);
+  }
+  80%,
+  100% {
+    transform: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .scroll-sign .hand {
+    border-radius: 6px;
+  }
+
+  .scroll-sign .hand::before {
+    top: 23px;
+    width: 12px;
+    height: 12px;
+    margin-left: -6px;
+    border-radius: 50%;
+    animation-name: finger;
+  }
+}
+
+@media (max-aspect-ratio: 1/1) {
+  #scroll-hint {
+    left: 0;
+    right: 0;
+    bottom: calc(var(--strip) + var(--safe-bottom) + 150px);
+  }
+}
+
+@media (max-height: 560px) {
+  .scroll-sign {
+    margin-bottom: 10px;
+  }
+
+  .scroll-sign :is(.hand, .film) {
+    zoom: 0.75;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-sign i::before {
+    animation: none !important;
+  }
+
+  .scroll-sign .hand::before {
+    opacity: 1;
+  }
+}

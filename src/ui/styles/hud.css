@@ -1,0 +1,126 @@
+/* the line at the top: slate and buttons */
+#hud {
+  position: fixed;
+  z-index: 6;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding: calc(18px + env(safe-area-inset-top, 0px)) var(--edge) 0;
+  font: 500 19px/1 var(--condensed);
+  letter-spacing: 0.03em;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s 0.5s;
+}
+
+#hud::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 -40px;
+  background: linear-gradient(rgba(3, 3, 4, 0.78), rgba(3, 3, 4, 0.5) 50%, transparent);
+}
+
+.ready #hud {
+  opacity: 1;
+}
+
+.playing #hud {
+  opacity: 0.88;
+}
+
+.playing #hud:is(:hover, :focus-within),
+.waiting #hud {
+  opacity: 1;
+}
+
+#hud nav {
+  display: flex;
+  gap: 4px 24px;
+  pointer-events: auto;
+}
+
+#hud button {
+  min-height: 44px;
+  color: var(--dim);
+  text-shadow: 0 1px 6px #000;
+  transition: color 0.2s;
+}
+
+#hud button:hover,
+.playing #hud #play {
+  color: var(--ink);
+}
+
+/* a lamp in front of the button while the film plays */
+.playing #play::before {
+  content: '';
+  display: inline-block;
+  width: 0.42em;
+  height: 0.42em;
+  margin-right: 0.42em;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: 0.08em;
+}
+
+#slate {
+  padding: 13px 0;
+  color: var(--dim);
+  text-shadow: 0 1px 6px #000;
+}
+
+#slate b {
+  margin-right: 0.35em;
+  font-weight: 750;
+  color: var(--accent);
+}
+
+.titles #slate {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+/* shown in the middle of the screen while a set is still on its way */
+.waiting #slate::after {
+  content: 'Sahna tayyorlanmoqda';
+  position: fixed;
+  top: 48%;
+  left: 0;
+  right: 0;
+  font: 480 clamp(18px, 1.72vw, 27px)/1.36 var(--running-text);
+  letter-spacing: 0;
+  text-align: center;
+  color: var(--ink);
+  animation: appear 0.5s 0.9s both;
+}
+
+@media (max-aspect-ratio: 1/1), (max-width: 760px) {
+  #hud {
+    padding-top: calc(6px + env(safe-area-inset-top, 0px));
+    font-size: 18px;
+  }
+
+  #hud nav {
+    gap: 0 17px;
+  }
+
+  #hud button {
+    white-space: nowrap;
+  }
+
+  #slate span {
+    display: none;
+  }
+
+  /* the names need the whole width */
+  .titles #hud {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.3s,
+      visibility 0.3s;
+  }
+}

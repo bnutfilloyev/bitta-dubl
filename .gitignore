@@ -1,0 +1,13 @@
+node_modules
+dist/
+test-results/
+playwright-report/
+
+# what Blender writes before packing: large, and it can be baked again
+blender/out/
+__pycache__/
+.ruff_cache/
+
+.wrangler/
+.env*
+.DS_Store

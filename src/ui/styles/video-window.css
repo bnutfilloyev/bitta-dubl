@@ -1,0 +1,61 @@
+/* a video over the film */
+#video {
+  width: min(1180px, 94vw);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  border: 0;
+  background: none;
+  color: var(--ink);
+}
+
+#video:focus {
+  outline: none;
+}
+
+#video::backdrop {
+  background: rgba(2, 2, 3, 0.9);
+}
+
+/* the page behind it stands still */
+html:has(#video[open]) {
+  overflow: hidden;
+}
+
+#video .screen {
+  position: relative;
+  aspect-ratio: 16/9;
+  max-height: 80vh;
+  /* in a low window the buttons below the video need their place */
+  max-height: min(80vh, 100dvh - 64px);
+  background: #000;
+}
+
+/* seen until the player covers it */
+#video .screen::before {
+  content: 'Video yuklanmoqda';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--dim);
+}
+
+#video iframe {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+#video form {
+  display: flex;
+  justify-content: space-between;
+}
+
+#video form :is(a, button) {
+  min-height: 48px;
+  padding: 12px 0;
+  font: 650 23px/1 var(--condensed);
+}

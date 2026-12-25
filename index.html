@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="uz" class="hold">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Bitta dubl: rejissyor Sarvar Karimovga sovgʻa</title>
+    <meta
+      name="description"
+      content="«Sehrli qalpoqcha» va «Hokim buva» rejissyori Sarvar Karimovga sovgʻa: brauzerda koʻriladigan 3D film. Oʻn ikki sahna, bitta dubl."
+    />
+    <meta name="theme-color" content="#030304" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Bitta dubl: rejissyor Sarvar Karimovga sovgʻa" />
+    <meta
+      property="og:description"
+      content="«Sehrli qalpoqcha» va «Hokim buva» rejissyori Sarvar Karimovga sovgʻa: brauzerda koʻriladigan 3D film. Oʻn ikki sahna, bitta dubl."
+    />
+    <meta property="og:image" content="og.jpg" />
+    <meta property="og:site_name" content="Bitta dubl" />
+    <meta property="og:locale" content="uz_UZ" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Kashtali oq qalpoqcha, pastda Sarvar Karimov nomi" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <script>
+      // Stands here because the film itself may be what does not arrive. The countdown then says
+      // that loading is slow: after 30 seconds on screen, or at once when the script is lost. Once
+      // the countdown is over, the class changes nothing.
+      // Ad blockers stop the visitor counter that the host adds. The film does not need that one.
+      (() => {
+        const markLate = () => document.documentElement.classList.add('late');
+        let seconds = 0;
+        const timer = setInterval(() => {
+          if (document.hidden || ++seconds < 30) return;
+          clearInterval(timer);
+          markLate();
+        }, 1000);
+        addEventListener(
+          'error',
+          (event) => {
+            const { tagName, src } = event.target;
+            if (tagName === 'SCRIPT' && src.startsWith(location.origin)) markLate();
+          },
+          true,
+        );
+      })();
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <style>
+        html.hold {
+          overflow: auto;
+        }
+        #leader,
+        #reel,
+        #hud {
+          display: none;
+        }
+        .no-script {
+          max-width: 36em;
+          margin: 20vh auto;
+          padding: 0 24px;
+          font-size: 18px;
+          line-height: 1.5;
+        }
+      </style>
+      <p class="no-script">
+        Rejissyor Sarvar Karimovga sovgʻa qilingan 3D film. Uni koʻrish uchun brauzerda JavaScript
+        yoqilgan boʻlishi kerak. Rejissyorning filmlari YouTube kanalida:
+        <a href="https://www.youtube.com/@SarvarKarimov">@SarvarKarimov</a>
+      </p>
+    </noscript>
+
+    <canvas id="film" aria-hidden="true"></canvas>
+
+    <header id="hud">
+      <p id="slate"></p>
+      <nav>
+        <button type="button" id="sound">Ovozni yoqish</button>
+        <button type="button" id="play">Film oʻzi yursin</button>
+        <button type="button" id="to-titles">Titrlar</button>
+      </nav>
+    </header>
+
+    <main id="story" aria-live="polite"></main>
+    <footer id="credits"></footer>
+
+    <div id="reel">
+      <nav id="strip" aria-label="Film sahnalari"></nav>
+      <output id="timecode" aria-hidden="true">00:00:00:00</output>
+    </div>
+
+    <div id="leader" role="dialog" aria-label="Kirish">
+      <div class="dial" aria-hidden="true"><span id="digit">8</span></div>
+      <div class="gate">
+        <p class="tagline">
+          «Sehrli qalpoqcha» va «Hokim buva»<br />rejissyori Sarvar Karimov haqida film
+        </p>
+        <h1>Bitta dubl</h1>
+        <div class="scroll-sign" aria-hidden="true"><i class="hand"></i><i class="film"></i></div>
+        <p class="instructions">
+          <b>Film oʻzi yuradi.</b><span>Sahifani aylantirsangiz, boshqaruv sizga oʻtadi.</span>
+        </p>
+        <p class="actions">
+          <button type="button" data-enter="with-sound">Ovoz bilan boshlash</button>
+          <button type="button" data-enter="silent">Ovozsiz boshlash</button>
+        </p>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

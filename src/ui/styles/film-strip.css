@@ -1,0 +1,158 @@
+/* the bar along the bottom: a strip of film with one frame per chapter, and the timecode */
+#reel {
+  position: fixed;
+  z-index: 6;
+  inset: auto 0 0;
+  display: flex;
+  align-items: stretch;
+  height: calc(var(--strip) + var(--safe-bottom));
+  padding-bottom: var(--safe-bottom);
+  background: #0b0a09;
+  opacity: 0;
+  transition: opacity 0.8s 0.5s;
+}
+
+.ready #reel {
+  opacity: 1;
+}
+
+.playing #reel {
+  opacity: 0.72;
+}
+
+.playing #reel:hover {
+  opacity: 1;
+}
+
+#strip {
+  --holes: repeating-linear-gradient(
+    90deg,
+    transparent 0 4px,
+    #3a3530 4px 9px,
+    transparent 9px 13px
+  );
+  position: relative;
+  flex: 1;
+  display: flex;
+  gap: 3px;
+  padding: 0 3px;
+  background:
+    var(--holes) 0 3px/100% 4px no-repeat,
+    var(--holes) 0 calc(100% - 3px) / 100% 4px no-repeat;
+}
+
+#strip button {
+  position: relative;
+  flex: var(--length) 1 0;
+  height: var(--strip);
+  padding: 10px 0;
+}
+
+#strip button::before {
+  content: '';
+  display: block;
+  height: 14px;
+  background: #312a24;
+  transition: background 0.35s;
+}
+
+#strip .done::before {
+  background: color-mix(in srgb, var(--accent) 42%, #14110f);
+}
+
+#strip .now::before,
+#strip button:hover::before {
+  background: var(--accent);
+}
+
+/* the name above a frame. The names at both ends stay inside the screen */
+#strip .name {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  translate: -50% 6px;
+  padding: 9px 12px 8px;
+  background: #0b0a09;
+  font: 600 21px/1 var(--condensed);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 0.16s,
+    translate 0.16s;
+}
+
+#strip .name b {
+  margin-right: 0.45em;
+  color: var(--accent);
+}
+
+#strip button:first-child .name {
+  left: 0;
+  translate: 0 6px;
+}
+
+#strip button:nth-last-of-type(-n + 2) .name {
+  left: auto;
+  right: 0;
+  translate: 0 6px;
+}
+
+#strip button:is(:hover, :focus-visible) .name {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+#strip button:first-child:is(:hover, :focus-visible) .name,
+#strip button:nth-last-of-type(-n + 2):is(:hover, :focus-visible) .name {
+  translate: 0 0;
+}
+
+.needle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(3px + var(--position, 0) * (100% - 6px));
+  width: 2px;
+  background: #fff;
+  box-shadow: 0 0 10px var(--accent);
+  pointer-events: none;
+}
+
+#timecode {
+  display: grid;
+  place-items: center;
+  width: 112px;
+  font: 600 19px/1 var(--condensed);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  color: var(--dim);
+}
+
+@media (max-aspect-ratio: 1/1), (max-width: 760px) {
+  #strip {
+    --holes: repeating-linear-gradient(
+      90deg,
+      transparent 0 3px,
+      #3a3530 3px 6px,
+      transparent 6px 9px
+    );
+    gap: 2px;
+    background-size:
+      100% 3px,
+      100% 3px;
+  }
+
+  #strip button {
+    padding: 8px 0;
+  }
+
+  #strip button::before {
+    height: 10px;
+  }
+
+  #strip .name,
+  #timecode {
+    display: none;
+  }
+}

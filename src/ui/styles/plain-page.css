@@ -1,0 +1,49 @@
+/* the same story as a page to read, without the film */
+.no-gl #story {
+  pointer-events: auto;
+}
+
+.no-gl #hud {
+  position: static;
+  opacity: 1;
+}
+
+.no-gl .chapter {
+  padding: 9vh var(--edge);
+}
+
+.no-gl .chapter > :is(.tagline, h1) {
+  text-align: center;
+}
+
+.no-gl .chapter img {
+  display: block;
+  width: min(960px, 100%);
+  height: auto;
+  margin: 0 auto 34px;
+}
+
+.no-gl .caption {
+  position: static;
+  display: block;
+  width: auto;
+  max-width: 640px;
+  margin: 0 auto 28px;
+  padding: 0;
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.no-gl .caption::before {
+  display: none;
+}
+
+.no-gl .subtitle p {
+  max-width: none;
+  text-align: left;
+}
+
+.no-gl #credits {
+  padding-top: 8vh;
+}

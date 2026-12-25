@@ -1,0 +1,29 @@
+# Rules for Cloudflare Pages.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# The names of these files and folders change with their content.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/s/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Cloudflare compresses only some content types. This is one of them, and the film ignores the type.
+/s/*.glb
+  Content-Type: application/wasm
+
+/s/*.hdr
+  Content-Type: application/wasm
+
+/s/*.bin
+  Content-Type: application/wasm
+
+# Test addresses stay out of search engines.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
