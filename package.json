@@ -3,6 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "description": "A one-shot 3D film that plays as you scroll",
+  "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=22.18"

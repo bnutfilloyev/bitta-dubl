@@ -77,3 +77,11 @@ SITE_URL=https://your-site.example npm run build
 Bexruz Nutfilloyev, [@bnutfilloyev](https://t.me/bnutfilloyev) on Telegram. Please write to me if you find a mistake in the film. Its facts come from public sources. The main ones are listed in the end titles.
 
 The code was written with the help of Claude (Anthropic). The painted backdrops behind the sets were also made with AI.
+
+## License
+
+The code is under the [MIT license](LICENSE), the Blender scripts included.
+
+The film itself is not covered by it. Its words (`src/content` and the entry screen in `index.html`), the sets and pictures in `public`, and the pictures in `docs` and `blender/textures` are © 2026 Bexruz Nutfilloyev, all rights reserved. [Make your own film](#make-your-own-film) shows where to put your own.
+
+The titles and covers of Sarvar Karimov's films belong to their owners. The font in `blender/fonts` is Sofia Sans, under the [SIL Open Font License](blender/fonts/OFL.txt).

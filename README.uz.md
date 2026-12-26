@@ -75,3 +75,11 @@ SITE_URL=https://sizning-saytingiz.example npm run build
 Bexruz Nutfilloyev, Telegram: [@bnutfilloyev](https://t.me/bnutfilloyev). Filmda xato topsangiz, menga yozing. Maʼlumotlar ochiq manbalardan olingan, asosiylari oxirgi titrlarda koʻrsatilgan.
 
 Kod Claude (Anthropic) yordamida yozilgan. Dekoratsiyalar ortidagi fon rasmlari ham sunʼiy intellekt bilan chizilgan.
+
+## Litsenziya
+
+Kod [MIT litsenziyasi](LICENSE) bilan ochiq, Blender skriptlari ham shunga kiradi.
+
+Filmning oʻzi bu litsenziyaga kirmaydi. Uning matni (`src/content` va `index.html` faylidagi kirish ekrani), `public` papkasidagi sahnalar va rasmlar, `docs` va `blender/textures` papkalaridagi rasmlar: © 2026 Bexruz Nutfilloyev, barcha huquqlar himoyalangan. Ularning oʻrniga oʻzingiznikini qanday qoʻyish [Oʻz filmingizni yasash](#oʻz-filmingizni-yasash) boʻlimida yozilgan.
+
+Sarvar Karimov filmlarining nomlari va muqovalari oʻz egalariga tegishli. `blender/fonts` papkasidagi shrift Sofia Sans, u [SIL Open Font License](blender/fonts/OFL.txt) bilan tarqatiladi.
