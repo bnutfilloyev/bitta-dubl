@@ -46,7 +46,7 @@ export const CREDITS = {
     /** each part stays on one line */
     thanks: ['Filmlaringiz uchun rahmat.', 'Keyingisini kutaman.'],
     greeting: 'Hurmat bilan,',
-    from: 'Bexruz Nutfilloyev',
+    from: ['Bexruz Nutfilloyev', 'https://bnutfilloyev.uz/uz'] as Link,
     next: 'Davomi bor',
   },
   notes: [

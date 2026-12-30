@@ -106,6 +106,10 @@
   color: var(--accent);
 }
 
+.dedication .from a {
+  color: inherit;
+}
+
 .dedication .from i {
   display: block;
   margin-bottom: 0.45em;

@@ -34,7 +34,7 @@ const creditsHtml = () => {
       <section class="dedication">
         <p class="words">${dedication.words}</p>
         <p>${dedication.thanks.map((part) => `<span class="nowrap">${part}</span>`).join(' ')}</p>
-        <p class="from"><i>${dedication.greeting}</i> ${dedication.from}</p>
+        <p class="from"><i>${dedication.greeting}</i> ${link(dedication.from)}</p>
         <p class="next">${dedication.next}</p>
       </section>
       <section class="colophon">
